@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>MiniMonkey v4.0</title>
+  <link rel="stylesheet" href="styles.css">
+  <style id="custom-css"></style>
+</head>
+<body>
+  <div class="head">
+    <div class="brand">
+      <div class="logo-icon">🐵</div>
+      <span>MiniMonkey</span>
+      <span class="badge">v4.0</span>
+    </div>
+    <div class="head-actions">
+      <button type="button" id="pauseBtn" class="btn btn-sec btn-pause">⏸ Пауза</button>
+      <button type="button" id="expandBtn" class="btn btn-sec" title="Полный экран">
+        <svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+      </button>
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="scripts" data-i18n="tabScripts">Скрипты</button>
+        <button class="tab-btn" data-tab="ui" data-i18n="tabSettings">Настройки</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-scripts" class="tab-pane active">
+    <div class="grid">
+      <div>
+        <div class="fg row">
+          <input type="text" id="name" data-i18n-ph="phName" placeholder="Название скрипта">
+          <select id="templateSel" style="width: 138px; flex-shrink: 0;">
+            <option value="" data-i18n="tplTitle">+ Шаблон</option>
+            <option value="wait" data-i18n="tplWait">Ждать элемент</option>
+            <option value="hide" data-i18n="tplHide">Скрыть блок</option>
+            <option value="css" data-i18n="tplCss">Свои стили CSS</option>
+          </select>
+        </div>
+        <div class="fg row">
+          <input type="text" id="match" data-i18n-ph="phMatch" placeholder="Маски URL (*://*about:sanitized*)">
+          <button type="button" id="fillUrl" class="btn btn-sec" data-i18n="btnSite">Сайт</button>
+          <select id="runAtSel" style="width: 132px; flex-shrink: 0;">
+            <option value="document_idle" data-i18n="runIdle">После загрузки</option>
+            <option value="document_start" data-i18n="runStart">Сразу (start)</option>
+            <option value="document_end" data-i18n="runEnd">DOM готов (end)</option>
+          </select>
+        </div>
+        <div class="fg">
+          <div class="code-wrap">
+            <div id="lineNumbers" class="line-numbers">1</div>
+            <textarea id="code" data-i18n-ph="phCode" placeholder="// Ваш JavaScript код... (Ctrl+S)"></textarea>
+          </div>
+          <div class="code-meta">
+            <span id="codeStats">Строк: 1 | Символов: 0</span>
+            <button type="button" id="formatBtn" class="btn ico" style="padding:2px 7px;" data-i18n="btnFormat">✨ Формат</button>
+          </div>
+        </div>
+        <div class="row" style="justify-content:space-between; margin-bottom:9px;">
+          <label class="chk"><input type="checkbox" id="autoReload"><span data-i18n="chkReload">Обновить вкладку после сохранения</span></label>
+          <button type="button" id="undoDelBtn" class="btn ico" style="display:none;" data-i18n="btnUndo">↩ Вернуть удалённый</button>
+        </div>
+        <div class="row">
+          <button id="save" class="btn btn-prim" data-i18n="btnSave">Сохранить</button>
+          <button type="button" id="runNow" class="btn btn-run" data-i18n="btnRun">▶ Запустить</button>
+          <button type="button" id="cancel" class="btn btn-sec" style="display:none;" data-i18n="btnCancel">Отмена</button>
+        </div>
+      </div>
+
+      <div class="col-list">
+        <div class="sec-title"><span data-i18n="listTitle">Установленные скрипты</span><span id="cnt" class="pill">0</span></div>
+        <input type="text" id="search" data-i18n-ph="phSearch" placeholder="🔍 Поиск по названию или URL..." style="padding:6px 9px;font-size:12px;">
+        <div id="list" class="list"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-ui" class="tab-pane">
+    <div class="grid" style="grid-template-columns: 1fr 1fr; align-items: start;">
+      <div>
+        <div class="card">
+          <div class="card-title" data-i18n="secLook">Внешний вид и язык</div>
+          <div class="row fg">
+            <div style="flex:1;">
+              <label class="lbl" data-i18n="lblLang">Язык / Language</label>
+              <select id="langSel">
+                <option value="auto">Auto (Browser)</option>
+                <option value="ru">Русский</option>
+                <option value="en">English</option>
+                <option value="es">Español</option>
+                <option value="de">Deutsch</option>
+                <option value="fr">Français</option>
+                <option value="zh">中文</option>
+              </select>
+            </div>
+            <div style="flex:1;">
+              <label class="lbl" data-i18n="lblTheme">Тема</label>
+              <select id="themeSel">
+                <option value="dark" data-i18n="optDark">Тёмная</option>
+                <option value="light" data-i18n="optLight">Светлая</option>
+              </select>
+            </div>
+          </div>
+          <div class="row fg">
+            <div style="flex:1;">
+              <label class="lbl" data-i18n="lblWidth">Ширина (px)</label>
+              <input type="number" id="widthInp" min="620" max="920" value="750">
+            </div>
+            <div style="flex:1;">
+              <label class="lbl" data-i18n="lblFont">Шрифт кода (px)</label>
+              <input type="number" id="fontSizeInp" min="10" max="18" value="12">
+            </div>
+            <div style="flex:1;">
+              <label class="lbl" data-i18n="lblTab">Отступ Tab</label>
+              <select id="tabSizeSel"><option value="2">2 пробела</option><option value="4">4 пробела</option></select>
+            </div>
+          </div>
+          <div class="row" style="gap:12px;">
+            <label class="chk"><input type="checkbox" id="wordWrapChk" checked><span data-i18n="chkWrap">Перенос строк</span></label>
+            <label class="chk"><input type="checkbox" id="autoCloseChk" checked><span data-i18n="chkBrackets">Автоскобки</span></label>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title" data-i18n="secCss">Пользовательский CSS плагина</div>
+          <textarea id="cssInp" style="min-height:68px;" placeholder="/* CSS */"></textarea>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <div class="card-title" data-i18n="secBehavior">Поведение и безопасность</div>
+          <div class="row fg">
+            <div style="flex:1;">
+              <label class="lbl" data-i18n="lblWorld">Контекст (World)</label>
+              <select id="worldSel">
+                <option value="MAIN">MAIN (Страница)</option>
+                <option value="ISOLATED">ISOLATED (Обход CSP)</option>
+              </select>
+            </div>
+            <div style="flex:1;">
+              <label class="lbl" data-i18n="lblImportMode">Режим импорта</label>
+              <select id="importModeSel">
+                <option value="merge" data-i18n="optMerge">Объединять</option>
+                <option value="replace" data-i18n="optReplace">Заменять</option>
+              </select>
+            </div>
+          </div>
+          <div class="fg" style="display:flex; flex-direction:column; gap:6px;">
+            <label class="chk"><input type="checkbox" id="hideBadgeChk"><span data-i18n="chkBadge">Скрыть счётчик на иконке</span></label>
+            <label class="chk"><input type="checkbox" id="browserMenuChk"><span data-i18n="chkMenu">Пункт в меню ПКМ браузера</span></label>
+            <label class="chk"><input type="checkbox" id="syncChk"><span data-i18n="chkSync">Синхронизация (Google Sync)</span></label>
+          </div>
+          <div>
+            <label class="lbl" data-i18n="lblBlacklist">Чёрный список доменов (через запятую)</label>
+            <input type="text" id="blacklistInp" placeholder="https://example.com, site.org">
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title" data-i18n="secData">Данные и резервная копия</div>
+          <div id="storageStats" style="font-size:11.5px; color:var(--muted); margin-bottom:8px;">—</div>
+          <div class="row fg">
+            <button type="button" id="exportBtn" class="btn btn-sec" style="flex:1;" data-i18n="btnExport">⬇ Экспорт</button>
+            <button type="button" id="importBtn" class="btn btn-sec" style="flex:1;" data-i18n="btnImport">⬆ Импорт</button>
+            <input type="file" id="importFile" accept=".json" style="display:none;">
+          </div>
+          <button type="button" id="clearAllBtn" class="btn btn-del" style="width:100%;" data-i18n="btnClearAll">🗑 Удалить все скрипты</button>
+        </div>
+      </div>
+    </div>
+    <button id="saveUi" class="btn btn-prim" style="width:100%;" data-i18n="btnSaveSettings">Сохранить все настройки</button>
+  </div>
+
+  <div id="ctx" class="ctx">
+    <button data-act="run" class="run-opt" data-i18n="ctxRun">⚡ Запустить сейчас</button>
+    <button data-act="edit" data-i18n="ctxEdit">✎ Редактировать</button>
+    <button data-act="dup" data-i18n="ctxDup">⧉ Дублировать</button>
+    <button data-act="copy" data-i18n="ctxCopy">📋 Копировать код</button>
+    <button data-act="del" class="danger" data-i18n="ctxDel">✕ Удалить</button>
+  </div>
+  <div id="toast" class="toast"></div>
+
+  <script src="i18n.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
